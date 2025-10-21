@@ -1,13 +1,13 @@
 #!/bin/bash
 
-# Finger Counter System - Launch Command
+# Finger Counter System - Quick Run Script
 # Professional Computer Vision Application
 
-echo "🚀 Launching Finger Counter System..."
+echo "Starting Finger Counter System..."
 
 # Check if virtual environment exists
 if [ ! -d "venv" ]; then
-    echo "❌ Virtual environment not found. Please run 'python3 install.py' first."
+    echo "ERROR: Virtual environment not found. Please run 'python3 install.py' first."
     exit 1
 fi
 

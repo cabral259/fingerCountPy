@@ -11,13 +11,13 @@ from pathlib import Path
 
 def run_command(command, description):
     """Run a command and handle errors"""
-    print(f"🔄 {description}...")
+    print(f"[INFO] {description}...")
     try:
         result = subprocess.run(command, shell=True, check=True, capture_output=True, text=True)
-        print(f"✅ {description} completed successfully")
+        print(f"[SUCCESS] {description} completed successfully")
         return True
     except subprocess.CalledProcessError as e:
-        print(f"❌ Error during {description}: {e}")
+        print(f"[ERROR] Error during {description}: {e}")
         print(f"Command output: {e.stdout}")
         print(f"Command error: {e.stderr}")
         return False
@@ -25,9 +25,9 @@ def run_command(command, description):
 def check_python_version():
     """Check if Python version is compatible"""
     if sys.version_info < (3, 7):
-        print("❌ Python 3.7 or higher is required")
+        print("[ERROR] Python 3.7 or higher is required")
         sys.exit(1)
-    print(f"✅ Python {sys.version_info.major}.{sys.version_info.minor} detected")
+    print(f"[SUCCESS] Python {sys.version_info.major}.{sys.version_info.minor} detected")
 
 def create_virtual_environment():
     """Create virtual environment if it doesn't exist"""
@@ -35,7 +35,7 @@ def create_virtual_environment():
     if not venv_path.exists():
         return run_command("python3 -m venv venv", "Creating virtual environment")
     else:
-        print("✅ Virtual environment already exists")
+        print("[SUCCESS] Virtual environment already exists")
         return True
 
 def install_dependencies():
@@ -44,24 +44,24 @@ def install_dependencies():
 
 def check_camera():
     """Check camera availability"""
-    print("📷 Checking camera availability...")
+    print("[INFO] Checking camera availability...")
     try:
         import cv2
         cap = cv2.VideoCapture(0)
         if cap.isOpened():
-            print("✅ Camera is available and accessible")
+            print("[SUCCESS] Camera is available and accessible")
             cap.release()
             return True
         else:
-            print("❌ Camera is not accessible")
+            print("[ERROR] Camera is not accessible")
             return False
     except ImportError:
-        print("⚠️ OpenCV not installed yet, will check after installation")
+        print("[WARNING] OpenCV not installed yet, will check after installation")
         return True
 
 def main():
     """Main installation process"""
-    print("🎯 Finger Counter System - Installation")
+    print("Finger Counter System - Installation")
     print("=" * 50)
     
     # Check Python version
@@ -77,9 +77,9 @@ def main():
     
     # Check camera
     if not check_camera():
-        print("⚠️ Camera check failed. Please ensure camera is connected and permissions are granted.")
+        print("[WARNING] Camera check failed. Please ensure camera is connected and permissions are granted.")
     
-    print("\n🎉 Installation completed successfully!")
+    print("\n[SUCCESS] Installation completed successfully!")
     print("\nTo run the system:")
     print("  python main.py")
     print("\nOr activate virtual environment manually:")
